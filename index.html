@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>just a text</title>
+
+  <!-- Soft font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbcfe8, #bfdbfe);
+      font-family: 'Poppins', sans-serif;
+      color: #1f2933;
+    }
+
+    .container {
+      max-width: 850px;
+      text-align: center;
+      padding: 30px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .line {
+      margin-top: 22px;
+    }
+
+    .cursor::after {
+      content: "|";
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    .hashtag {
+      margin-top: 28px;
+      font-weight: 500;
+      color: #1e3a8a;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="line1" class="cursor"></div>
+    <div id="line2" class="line"></div>
+    <div id="line3" class="line hashtag"></div>
+  </div>
+
+  <script>
+    const text1 = "Nel, I know you have been feeling really tired lately, and that makes so much sense. Studying for UAS while trying to keep going every day can drain a lot of energy, especially when January 12 is getting closer. You do not have to have everything perfectly figured out right now. Just showing up and doing what you can is already enough. It is okay if some days feel slower than others, and it is okay to pause when your mind feels full. I believe in you because I see how hard you try, even on days when you are exhausted. No matter how this exam turns out, it does not define your worth or how capable you are. I am proud of you for holding on and continuing, and I hope you remember that you are not alone in this. -L";
+
+    const text2 = "Keep it up, nelnelsaurussss!";
+    const text3 = "#InComputerScienceManWeTrust";
+
+    let i = 0, j = 0, k = 0;
+
+    function typeLine1() {
+      if (i < text1.length) {
+        document.getElementById("line1").innerHTML += text1.charAt(i);
+        i++;
+        setTimeout(typeLine1, 28);
+      } else {
+        document.getElementById("line1").classList.remove("cursor");
+        setTimeout(typeLine2, 600);
+      }
+    }
+
+    function typeLine2() {
+      if (j < text2.length) {
+        document.getElementById("line2").innerHTML += text2.charAt(j);
+        j++;
+        setTimeout(typeLine2, 55);
+      } else {
+        setTimeout(typeLine3, 500);
+      }
+    }
+
+    function typeLine3() {
+      if (k < text3.length) {
+        document.getElementById("line3").innerHTML += text3.charAt(k);
+        k++;
+        setTimeout(typeLine3, 55);
+      }
+    }
+
+    typeLine1();
+  </script>
+</body>
+</html>
